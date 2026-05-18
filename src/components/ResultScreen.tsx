@@ -3,8 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { UserInfo, ResultBreakdown, QuestionType } from "../types";
-import { QUESTIONS } from "../data";
+import { Question, UserInfo, ResultBreakdown, QuestionType } from "../types";
 import Logo from "./Logo";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -116,6 +115,7 @@ interface Props {
   user: UserInfo;
   results: ResultBreakdown;
   answers: Record<number, any>;
+  questions: Question[];
   onReview: () => void;
   onReset: () => void;
 }
@@ -124,6 +124,7 @@ export default function ResultScreen({
   user,
   results,
   answers,
+  questions,
   onReview,
   onReset,
 }: Props) {
@@ -136,7 +137,7 @@ export default function ResultScreen({
   };
 
   const isCorrect = (qId: number) => {
-    const question = QUESTIONS.find((q) => q.id === qId);
+    const question = questions.find((q) => q.id === qId);
     const answer = answers[qId];
     if (!question || !answer) return false;
 
@@ -156,7 +157,7 @@ export default function ResultScreen({
     { name: "Phần 2", score: results.part2Score, max: 4.0, color: "#9333ea" },
   ];
 
-  const singleChoiceCount = QUESTIONS.filter(
+  const singleChoiceCount = questions.filter(
     (q) => q.type === QuestionType.SINGLE_CHOICE,
   ).length;
 
@@ -321,7 +322,7 @@ export default function ResultScreen({
                 </span>
               </div>
               <p className="text-3xl font-black">
-                {Object.keys(answers).length}/40
+                {Object.keys(answers).length}/{questions.length}
               </p>
               <p className="text-xs text-white/40 mt-2">
                 Số câu hỏi đã trả lời
@@ -373,7 +374,7 @@ export default function ResultScreen({
                 </div>
 
                 <div className="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-20 gap-2 mb-10">
-                  {QUESTIONS.map((q) => {
+                  {questions.map((q) => {
                     const correct = isCorrect(q.id);
                     const answered = !!answers[q.id];
                     return (
@@ -401,7 +402,7 @@ export default function ResultScreen({
                 </div>
 
                 <div className="space-y-8">
-                  {QUESTIONS.map((q) => {
+                  {questions.map((q) => {
                     const userAnswer = answers[q.id];
                     const correct = isCorrect(q.id);
 

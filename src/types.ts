@@ -4,8 +4,8 @@
  */
 
 export enum QuestionType {
-  SINGLE_CHOICE = 'SINGLE_CHOICE',
-  TRUE_FALSE = 'TRUE_FALSE',
+  SINGLE_CHOICE = "SINGLE_CHOICE",
+  TRUE_FALSE = "TRUE_FALSE",
 }
 
 export interface Option {
@@ -29,7 +29,12 @@ export interface Question {
   subQuestions?: SubQuestion[]; // For TRUE_FALSE
 }
 
-export type QuizStatus = 'LOGIN' | 'RUNNING' | 'FINISHED' | 'ADMIN';
+export type QuizStatus =
+  | "LOGIN"
+  | "SELECT_EXAM"
+  | "RUNNING"
+  | "FINISHED"
+  | "ADMIN";
 
 export interface UserInfo {
   name: string;
